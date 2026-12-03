@@ -45,7 +45,7 @@ class Convert(unittest.TestCase):
         self.assertEqual(plans[0], plans[1])
         self.assertIn("review-key: portability/single-harness-tool/", plans[0]["where"])
 
-    def test_pump_wiring(self):
+    def test_epic_wiring(self):
         line, _ = convert(finding(), 12, 21, 34, "bug")
         self.assertEqual((line["parent"], line["blocked-by"], line["discovered-from"]),
                          (12, [21], 21))
@@ -89,7 +89,7 @@ class Cli(unittest.TestCase):
         self.assertEqual([json.loads(l)["priority"] for l in p.stdout.splitlines()], ["P1"])
 
     def test_a_findings_own_skill_wins_over_the_files(self):
-        # the work-epic reviewer merges a tests-lens review into the code-lens file
+        # a reviewer may merge a tests-lens review into the code-lens file
         p = cli(findings=[finding(title="a"),
                           finding(title="b", skill="tests", pattern="tautological-assertion",
                                   files=["a_test.go"])])

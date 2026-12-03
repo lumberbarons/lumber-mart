@@ -91,7 +91,7 @@ to point at a shared backlog.
 With a local tracker there is no PR, so the workflow ends one step earlier: `hew ready` →
 `hew start` → branch from the local default branch → tests → commit. The committed, unpushed
 branch is the delivery, doing the job the draft PR does on GitHub. `work-issue` neither merges it
-nor closes the issue: whoever merges (a person, `finish-issue`, or [work-epic](../work-epic)) closes with
+nor closes the issue: whoever merges (a person, `finish-issue`, or an automated caller) closes with
 `hew close --completed` afterwards, so the review gate still sits between delivered and done.
 
 The `### Done when` checklist is what makes the test-first part more than ceremony: the
