@@ -71,7 +71,7 @@ the code it names to tell whether the work items are plausible.
 | Out of Scope | Is the boundary defensible, or drawn to make the spec easy? | Something excluded that the feature does not work without. |
 | Assumptions | Which assumption, if wrong, invalidates the spec — and is it written down? | The load-bearing guess is missing while harmless ones are listed. |
 | User Stories | Does each story describe a user outcome that the work items cover? | A story whose "and" hides a second feature, or a promised behaviour with no owning work item. |
-| Work Items | Can each be reviewed as one issue, with a goal and observable acceptance criteria? Does each deliverable have one owner? | Shared work filed twice, an unowned migration or documentation change, or a dependency that only expresses preferred ordering. |
+| Work Items | Can each be verified and reviewed without its siblings, with a goal and observable acceptance criteria? Does each deliverable have one owner? | Shared work filed twice, an unowned migration or documentation change, a dependency that only expresses preferred ordering, or an item split so fine that it cannot be checked until a sibling lands. |
 | Done When | Do the feature-level criteria verify the assembled feature? | An item only its author could evaluate, or one implying work no item owns. |
 
 A finding you would not hold up the work for is not a finding: wording, ordering
