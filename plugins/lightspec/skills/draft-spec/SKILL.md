@@ -1,6 +1,6 @@
 ---
 name: draft-spec
-description: Draft a lightweight feature spec — description, prior decisions, user stories, issue-sized work items, and feature acceptance criteria — into specs/NNN-slug/spec.md in a fixed format enforced by a checker script, or revise an existing Draft spec by interviewing its author about the rough edges and writing the answers back. Use whenever a feature should be specified before it is built — "spec this out", "write a spec for X", "scope this feature", "plan this feature", "turn this into a task list", or a feature description handed over for planning — and whenever a Draft spec should be sharpened — "refine this spec", "clarify spec 009", "grill me on this spec", "what's unclear in this spec", "tighten this up before approval". Leaves the spec at Draft; approving one is the separate approve-spec skill. Not for a single bug fix, a one-file change, or a spec already Accepted.
+description: Draft a lightweight feature spec — description, prior decisions, user stories, independently verifiable work items, and feature acceptance criteria — into specs/NNN-slug/spec.md in a fixed format enforced by a checker script, or revise an existing Draft spec by interviewing its author about the rough edges and writing the answers back. Use whenever a feature should be specified before it is built — "spec this out", "write a spec for X", "scope this feature", "plan this feature", "turn this into a task list", or a feature description handed over for planning — and whenever a Draft spec should be sharpened — "refine this spec", "clarify spec 009", "grill me on this spec", "what's unclear in this spec", "tighten this up before approval". Leaves the spec at Draft; approving one is the separate approve-spec skill. Not for a single bug fix, a one-file change, or a spec already Accepted.
 argument-hint: Describe the feature to specify, or name a Draft spec to refine
 ---
 
@@ -64,7 +64,10 @@ as a settled fact.
 
 **Stories** are written from the user's side: `As a <role>, I want <capability> so
 that <outcome>`, then the flow, the constraint that shapes it, and the edge case
-that matters. **Work items** are the implementation plan, one per issue:
+that matters. **Work items** are the implementation plan, each filed as one issue.
+Size them by cohesion, not by a target size: a work item is one deliverable whose Done
+when can be checked, and whose diff reviewed, without its siblings. Work that only makes
+sense together, such as an interface and its only consumer, is one work item. Each takes:
 
 - `### WI<n> — <title> (P<0-4>)`; P1 is essential to shipping the feature.
 - `**Goal**` is the outcome, `**Where**` comma-separated backticked paths,
