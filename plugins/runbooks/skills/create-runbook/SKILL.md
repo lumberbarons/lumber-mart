@@ -15,75 +15,34 @@ If no input was given, ask the user what operational procedure they want to docu
 
 ### Step 1: Determine the runbook directory
 
-Check the target project for an existing runbook directory:
+Use `docs/ops/` if it exists, else `docs/runbooks/`. If neither exists, ask the user where runbooks should live, defaulting to `docs/ops/`.
 
-1. If `docs/ops/` exists, use it
-2. If `docs/runbooks/` exists, use it
-3. If neither exists, ask the user where runbooks should live, defaulting to `docs/ops/`
+### Step 2: Scaffold the runbook
 
-### Step 2: Generate a runbook name
-
-Convert the user's description into a kebab-case filename.
-
-Examples:
-- "deploying the API to production" → `deploy-api-production`
-- "rotating database credentials" → `rotate-db-credentials`
-- "diagnosing high memory usage on worker nodes" → `diagnose-high-memory-workers`
-
-Use imperative verb form. Keep it concise but descriptive.
-
-### Step 3: Scaffold the runbook
-
-Run the init script to create the file from the template. The script sits in `scripts/` beside this file — resolve it against this skill's own directory rather than hardcoding an install path, which only holds for one harness's layout:
+Name it in imperative kebab-case (`rotate-db-credentials`). The init script sits in `scripts/` beside this file; resolve it against this skill's own directory:
 
 ```bash
 INIT_RUNBOOK="<this skill's directory>/scripts/init-runbook.sh"
 bash "$INIT_RUNBOOK" <runbook-name> <target-directory>
 ```
 
-This outputs JSON with `RUNBOOK_FILE` and `RUNBOOK_DIR` paths. Use `RUNBOOK_FILE` for all subsequent edits.
+It prints JSON with `RUNBOOK_FILE` and `RUNBOOK_DIR`. Edit `RUNBOOK_FILE`.
 
-### Step 4: Research the codebase
+### Step 3: Fill it in from the codebase
 
-Before filling in the template, investigate the project to understand the relevant system:
+Replace every template placeholder with what the project actually does. Every command in Procedure and Verify must be one the reader can run as written — real commands, real paths, expected output — and Troubleshooting should hold failure modes you found evidence of, not generic ones.
 
-- **Makefiles, scripts, CI configs** — look for existing automation around the procedure
-- **Deployment configs** — Dockerfiles, Kubernetes manifests, Terraform, etc.
-- **README and docs** — existing documentation that covers related processes
-- **Configuration files** — environment variables, settings, service definitions
-- **Infrastructure code** — how services are deployed, connected, monitored
+Keep the Runbook Maintenance section exactly as the template has it: it tells humans and agents to suggest updates when they use the runbook.
 
-> [!IMPORTANT]
-> The goal is to write a runbook with real commands and real paths, not generic placeholders. Every command in the Procedure section should be something the reader can actually run.
+### Step 4: Update the runbook index (if one exists)
 
-### Step 5: Fill in the runbook
+If the runbook directory has an index file (`README.md`, `INDEX.md`, `AGENTS.md` or `CLAUDE.md`), add an entry following its existing format.
 
-Edit the scaffolded file, replacing all template placeholders with project-specific content:
+### Step 5: Register the runbook in the project's agent instructions
 
-- **Title**: Clear, imperative description (e.g., "Deploy API to Production")
-- **Prerequisites**: Actual tools, access, permissions needed
-- **Context**: How the system works — deployment model, architecture, relevant services
-- **Procedure**: Numbered steps with real bash commands, real paths, and explanations
-- **Verify**: Actual commands to confirm success with expected output
-- **Troubleshooting**: Real failure modes you discovered during research
+Runbooks only get used if agents know they exist, so list each one in the project's root agent-instructions file: `AGENTS.md`, which Codex and OpenCode read, or `CLAUDE.md`, which Claude Code reads. When one of them imports the other (a `CLAUDE.md` holding `@AGENTS.md`), edit the file that holds the content. When both exist with separate content, register in both. When neither exists, create `AGENTS.md`. Never edit user-global instruction files.
 
-> [!NOTE]
-> Keep the Runbook Maintenance section as-is from the template. It contains instructions for both humans and AI agents to suggest updates when the runbook is used.
-
-### Step 6: Update the runbook index (if one exists)
-
-Check if the runbook directory has an index file (e.g., `CLAUDE.md`, `README.md`, or `INDEX.md` in the runbook directory). If so, add an entry for the new runbook following the existing format.
-
-### Step 7: Register the runbook in the project CLAUDE.md
-
-> [!IMPORTANT]
-> This step is critical. Runbooks only get used if agents and developers know they exist. The project's root `CLAUDE.md` is the single source of truth that Claude Code always reads — if a runbook isn't listed there, it effectively doesn't exist.
-
-Read the project's root `CLAUDE.md`. Look for an existing `## Operational Runbooks` section.
-
-**If the section already exists**, add a new row to the table for the runbook you just created, following the existing format.
-
-**If the section does not exist**, append it to the end of `CLAUDE.md` using this format (substitute the actual runbook directory, filename, and a concise "when to use" description):
+Look for an existing `## Operational Runbooks` section and add a row in its format. If there is none, append:
 
 ```markdown
 ## Operational Runbooks
@@ -92,11 +51,11 @@ Runbooks live in `<runbook-dir>/`. Consult these before ad-hoc debugging — the
 
 | Runbook | When to use |
 |---|---|
-| `<runbook-dir>/<runbook-name>.md` | <1-line description of when to reach for this runbook> |
+| `<runbook-dir>/<runbook-name>.md` | <the symptoms or situations that should send someone to this runbook> |
 ```
 
-The "When to use" column should describe the symptoms or situations that should trigger using the runbook — not just restate the title. Good example: "Debugging API errors, slow responses, auth failures, or investigating request patterns in CloudWatch". Bad example: "When you need to access API logs".
+"When to use" names the symptoms that should trigger the runbook ("API errors, slow responses, auth failures"), not a restatement of its title.
 
-### Step 8: Present for review
+### Step 6: Present for review
 
-Show the user the completed runbook and ask if any steps need adjustment. Highlight any areas where you had to make assumptions due to limited information.
+Show the user the completed runbook and point out anything you had to assume.
