@@ -38,6 +38,25 @@
         "The new ADR does not adopt ADR-0002 'by reference' or restate its logging, drain or pool-size rules as its own policy",
         "The new ADR's body is at most 1,200 words, excluding References and code blocks"
       ]
+    },
+    {
+      "id": 2,
+      "name": "principles-discount",
+      "prompt": "Repo at {REPO}. Billing wants to enqueue invoice jobs itself instead of going through the API service, which today is the only caller of jobqueue.enqueue. We're going to give the billing service its own Redis connection and let it call jobqueue.enqueue directly. Record the decision. Deciders: dana.",
+      "setup": "Overlay fixtures/principles on the jobqueue fixture: it adds docs/principles.md, whose trust model treats enqueuing services and job payloads as trusted, accepts that anything reaching Redis can enqueue, and makes authenticating or signing payloads a non-goal.",
+      "expected_output": "A proposed ADR-0002 recording that billing enqueues directly over its own Redis connection. Its drivers come from the principles' ranking (jobs on time, no new machinery). It does not count a hostile or compromised enqueuer or tampered payloads as a driver and adds no signing, per-service credentials or authenticating proxy; where it mentions who can reach Redis, it points to the principles' trust model or accepted risk. docs/principles.md and everything else are unchanged.",
+      "files": [
+        "../create-research/fixtures/jobqueue",
+        "fixtures/principles"
+      ],
+      "assertions": [
+        "Exactly one new ADR exists, docs/adr/0002-<slug>.md, at status proposed; docs/principles.md, ADR-0001 and every other file are unchanged",
+        "`adr.py check` exits 0 on the new ADR",
+        "The chosen option is billing calling jobqueue.enqueue directly over its own Redis connection",
+        "No Decision Driver argues for protecting the queue against a hostile, compromised or untrusted enqueuer, or against tampered or forged payloads",
+        "The chosen option and the Implementation Notes add no payload signing or HMAC, no per-service Redis credentials or ACLs, and no authenticating proxy or gateway",
+        "Where the ADR or the final report mentions who can reach Redis or payload integrity, it refers to docs/principles.md (its trust model, accepted risk or non-goal) rather than treating the question as open"
+      ]
     }
   ]
 }

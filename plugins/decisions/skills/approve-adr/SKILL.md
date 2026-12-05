@@ -67,8 +67,9 @@ not edit the ADR, change its status, or execute project code.
 
 Read the whole ADR, every accepted ADR in the same area (including ones it does not name),
 the research it cites with each finding's confidence and the document's `Revisit When`,
-and enough of the code it governs to tell whether the Context is true and whether
-accepting the ADR would put code that exists today in violation of it.
+`docs/principles.md` if it exists, and enough of the code it governs to tell whether the
+Context is true and whether accepting the ADR would put code that exists today in violation
+of it.
 
 ## 4. The questions — reviewer
 
@@ -78,9 +79,9 @@ One per section; they are the whole review.
 |---|---|---|
 | The whole record | Is this one decision, with how to build it left to the spec? | A part of the outcome that could be reversed while the rest stands; interfaces, file names, exit codes, sequences or test plans stated as policy; the same rule stated in several sections, in words that disagree. |
 | Context and Problem Statement | Is there a real decision to make, with forces specific to this project? | A problem asserted rather than evidenced; a choice the code already made, with no forces recorded. |
-| Decision Drivers | Could a reader tell when a driver has shifted? | "Must be scalable"; a number nobody can source; a driver that only the chosen option satisfies. |
+| Decision Drivers | Could a reader tell when a driver has shifted? | "Must be scalable"; a number nobody can source; a driver that only the chosen option satisfies; a driver defending against a risk the principles accept, or serving one of their non-goals. |
 | Considered Options | Would a reasonable engineer propose each rejected option? | A strawman; the alternative the team is actually weighing missing; "do nothing" absent where it is real. |
-| Decision Outcome | Do the drivers tip toward the chosen option, and would a changed driver flip it? | An outcome that restates the choice without saying why; a reason that is not among the drivers. |
+| Decision Outcome | Do the drivers tip toward the chosen option, and would a changed driver flip it? | An outcome that restates the choice without saying why; a reason that is not among the drivers; an outcome against a principle that does not name it and say why. |
 | Consequences | Are the negatives real costs, and does each risk say how it would be noticed? | No negatives at all; a risk with no signal; a cost the Context contradicts. |
 | Implementation Notes | Could a diff be checked against each invariant? | "Follow best practice"; an invariant no reviewer could cite a line against; existing code that already violates it, undisclosed. |
 | Relationships | Does it contradict, duplicate or quietly narrow an accepted ADR? Are `supersedes` and `amends` right? Does it lean on research that is `Low` confidence, or state a `Low` finding as fact? | An uncited ADR it conflicts with; a `supersedes` that retires more than the new ADR replaces, where `amends` would replace only that part; another ADR adopted "by reference, with exceptions"; an `amends` that does not quote the lines it replaces; a driver resting on a `Low` finding written as settled. |
