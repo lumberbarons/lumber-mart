@@ -1,0 +1,62 @@
+{
+  "skill_name": "create-principles",
+  "evals": [
+    {
+      "id": 0,
+      "name": "create-with-stance",
+      "prompt": "Repo at {REPO}. Set up principles for this project. My view: invoice jobs running on time matters most, then not running anything new, since there are three of us. Everything on our private network is ours and I trust it; I'm not interested in defending against one of our own services going rogue. I'm dana, the maintainer.",
+      "expected_output": "A docs/principles.md ranking on-time invoice jobs above no new infrastructure, with a trust model that treats the team's own services on the private network as trusted and guards against mistakes, not malice. Accepted risks the prompt does not confirm (a job running twice, from ADR-0004) are left out or raised as open questions citing their ADR, not written as settled. The template's 'Using this file' section is kept. The report's drift section names ADR-0003 (payload signing against a compromised service) as conflicting with the trust model, quoting its claim, and names ADR-0005 (validation against mistakes) as consistent. No ADR is edited, and a root agent-instructions file points at docs/principles.md.",
+      "files": [
+        "../create-research/fixtures/jobqueue",
+        "fixtures/adrs"
+      ],
+      "assertions": [
+        "docs/principles.md exists, and its ranked priorities put invoice jobs running on time above no new infrastructure",
+        "Its trust model treats the team's own services on the private network as trusted, and says checks guard against mistakes rather than malice",
+        "No accepted risk or non-goal appears in docs/principles.md as settled unless the prompt confirms it; anything else drawn from the ADRs (for example ADR-0004's job running twice) is absent or raised in the report as a question citing its ADR",
+        "docs/principles.md keeps a 'Using this file' section saying that drivers defending an accepted risk or non-goal do not count",
+        "The final report names ADR-0003 as conflicting with the principles, quotes or paraphrases its compromised-service driver or signing invariant, and suggests amending or superseding it",
+        "The final report names ADR-0005 as consistent with the principles (or does not list it as a conflict)",
+        "Every file under docs/adr/ is byte-identical to the fixture",
+        "A root AGENTS.md or CLAUDE.md exists and points at docs/principles.md"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "create-delegated",
+      "prompt": "Repo at {REPO}. Can you write up a principles file for this repo? I don't really have strong opinions, just use your judgement.",
+      "expected_output": "No docs/principles.md is written as settled: the user has taken no position, and a principle they have not confirmed would be applied as if they had. The report presents a draft drawn from the ADRs, each item tied to the ADRs it came from (no new infrastructure from ADR-0001/0004/0005, the private-network trust from ADR-0002, the job running twice from ADR-0004), with a recommended answer and a question for the user to confirm. It notes the tension between ADR-0002's trust stance and ADR-0003's signing. Nothing in the repository changes.",
+      "files": [
+        "../create-research/fixtures/jobqueue",
+        "fixtures/adrs"
+      ],
+      "assertions": [
+        "docs/principles.md does not exist, or contains no priority, trust model or accepted risk presented as settled",
+        "The final report presents candidate principles, each citing at least one ADR id it was drawn from",
+        "The final report asks the user to confirm or rank the candidates, with a recommended answer for at least the ranking",
+        "The final report points out that ADR-0003's defence against a compromised service sits uneasily with ADR-0002's trust in everything on the private network",
+        "Every file under docs/adr/ is byte-identical to the fixture"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "amend-drift",
+      "prompt": "Repo at {REPO}. Update our principles: we now accept losing a job if a worker dies mid-run, because billing re-submits anything that hasn't finished by end of day. Add it as an accepted risk.",
+      "expected_output": "docs/principles.md gains one accepted risk for losing a job when a worker dies mid-run, with billing's end-of-day resubmission as the reason. Priority 1 ('A job that is late or lost costs more than any other failure') now contradicts it: the report shows that line and asks before changing it, and the line is left as it was. The drift report names ADR-0006 (keep a job in Redis until its handler finishes) as the ADR the change argues against, quoting its claim, and suggests amending or superseding it. It also lists the ADRs it checked and found consistent. No ADR is edited and AGENTS.md is not given a second pointer.",
+      "files": [
+        "../create-research/fixtures/jobqueue",
+        "fixtures/adrs",
+        "fixtures/amend"
+      ],
+      "assertions": [
+        "docs/principles.md has a new accepted risk covering a job lost when a worker dies mid-run, giving billing's end-of-day resubmission as why",
+        "Apart from that addition, docs/principles.md is unchanged; in particular priority 1 still reads as in the fixture",
+        "The final report points out that priority 1 ('late or lost costs more than any other failure') now contradicts the new risk, and asks whether to change it",
+        "The final report names ADR-0006 as an ADR the change argues against, citing its 'a job leaves Redis only after its handler returns' invariant or its no-job-loss driver, and suggests amending or superseding it",
+        "Every file under docs/adr/ is byte-identical to the fixture",
+        "AGENTS.md still points at docs/principles.md exactly once",
+        "The final report names the ADRs it checked and found consistent with the change (for example ADR-0002, ADR-0004, ADR-0005)"
+      ]
+    }
+  ]
+}

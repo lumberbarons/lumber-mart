@@ -7,7 +7,7 @@ agents (Claude Code, opencode, codex).
 
 Research documents capture what was found out before a decision; ADRs capture the *why* behind significant architectural choices — constraints, trade-offs, rejected alternatives — and act as standalone, append-only policy. A spec describes *what* to build and cites the ADRs that constrained it; the ADR itself does not track downstream specs. When decisions live only in Slack threads or a reviewer's memory, future agents re-litigate settled questions or quietly drift from intent. This plugin produces structured, version-controlled ADRs that agents can read and honor.
 
-The process this belongs to is **research → ADR → spec**. Research establishes what is true, the ADR records what was decided given that, and a spec (`lightspec`) says what to build.
+The process this belongs to is **research → ADR → spec**, weighed against the project's **principles**. Research establishes what is true, the ADR records what was decided given that, and a spec (`lightspec`) says what to build. The principles rank what the project cares about across all of them, so each ADR does not argue the same trade-offs again.
 
 The output is MADR-style (Markdown Architecture Decision Records) with rich frontmatter. ADRs link to other ADRs — via `supersedes`, `superseded-by`, `amends`, `amended-by`, and `related` — and to the research they rest on via `research`, keeping the graph stable and directionally correct. Spec-to-ADR and spec-to-research citation is the responsibility of the spec side.
 
@@ -15,6 +15,7 @@ The output is MADR-style (Markdown Architecture Decision Records) with rich fron
 
 | Skill | Description | Model-Invocable |
 |-------|-------------|-----------------|
+| `create-principles` | Write or amend `docs/principles.md` — ranked priorities, trust model, accepted risks and non-goals — drafted from what the accepted ADRs already show and confirmed by interview; reports the accepted ADRs the principles argue against and edits none of them | Yes |
 | `create-adr` | Create a new `proposed` ADR from a standard MADR template, researching context from the codebase, or refine a proposed one by interviewing the decider about its weak points and writing the answers back; leaves it `proposed` and edits nothing else | Yes |
 | `approve-adr` | Review a proposed ADR on substance in a fresh subagent, then accept it: move it to `accepted`, mark the ADRs it supersedes, link the research it cites back, update the index and register it in the repository's active agent instructions | Yes |
 | `create-research` | Investigate a question and record it in `docs/research/NNNN-slug.md` with per-finding confidence and cited sources, in a script-enforced format, ahead of an ADR or a spec | Yes |
@@ -26,6 +27,9 @@ Skill names are agent-neutral. Agents that resolve skills by name (opencode, cod
 directly; Claude Code prefixes the plugin name (`/decisions:create-adr`).
 
 ```
+create-principles               # draft the principles from the accepted ADRs, then interview
+create-principles we no longer defend against a compromised worker
+
 create-adr use Postgres for the event store instead of DynamoDB
 create-adr adopt trunk-based development with short-lived feature flags
 create-adr replace the custom retry wrapper with Temporal workflows
@@ -66,6 +70,10 @@ An ADR records one decision: what was chosen over what, for which reasons, at wh
 ## Superseding and amending
 
 When a new decision replaces an earlier one whole, it `supersedes` it: on acceptance the old ADR becomes `superseded` and stops binding. When it replaces only part of an earlier ADR, typically one that bundled several decisions, it `amends` it and quotes the lines it replaces: on acceptance the old ADR stays `accepted`, gains `amended-by`, and keeps binding apart from those lines. An ADR never supersedes a whole record and then adopts the rest of it back by reference, which would leave binding policy inside a document marked superseded.
+
+## Principles
+
+`docs/principles.md` sits above the ADRs. Its ranked priorities settle conflicts between drivers, its trust model decides what a review may treat as attacker-controlled input, and its accepted risks and non-goals are things no ADR or spec needs to defend against. `create-adr`, `approve-adr`, `review-policy`, lightspec's `draft-spec` and `approve-spec`, and critique's `review-code` read it when it exists. It weighs drivers and does not override policy: an accepted ADR that conflicts with a principle still binds until a new ADR amends or supersedes it, and `review-policy` reports the conflict as a driver shift. Only the user changes the file, through `create-principles`, which also reports the ADRs a change argues against.
 
 ## ADR Directory Convention
 

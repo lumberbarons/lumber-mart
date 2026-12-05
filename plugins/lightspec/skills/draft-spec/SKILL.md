@@ -48,6 +48,11 @@ your report. If it forces a decision nobody has recorded, put it in Assumptions
 and suggest an ADR (create-adr, decisions plugin). `check` resolves every citation
 link, so cite only what you found.
 
+**Principles.** Read `docs/principles.md` if it exists. Its ranking settles a
+trade-off between stories or work items. Leave out work that only defends against
+one of its accepted risks or serves one of its non-goals. If the spec goes against
+a principle, say which and why in Assumptions and in your report.
+
 **Research.** Look under `docs/research` or `research`. Cite a document only if it
 is `status: complete` and not superseded (follow `superseded-by`), and cite the
 finding the spec leans on — `RES-0004 F2` — not the document. A `draft` document or
@@ -125,8 +130,9 @@ interview, and that approve-spec reviews and accepts it if they want that.
 Read the whole spec and what it cites. Find the places where two readers would
 build or test different things: scope a reader would assume, roles treated as one,
 the edge case that matters, vague words carrying weight ("fast", "recent"),
-load-bearing guesses, stories no work item covers, Done When items only the author
-could judge, one thing with two names, a decision made in passing. Skip wording,
+load-bearing guesses, stories no work item covers, work the principles rule out,
+Done When items only the author could judge, one thing with two names, a decision
+made in passing. Skip wording,
 technology and task ordering — those belong to the implementer. If nothing would
 change what gets built, say there is nothing worth an interview and stop.
 

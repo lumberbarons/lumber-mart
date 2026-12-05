@@ -58,6 +58,11 @@ If the ADR is silent or vague on the point the change touches, say so ("ADR-0007
 speak to this case") rather than invent a rule. Hallucinated ADR intent is worse than no
 finding.
 
+Read `docs/principles.md` if it exists, as context rather than policy: no finding traces to a
+principle alone. Where an ADR's invariant or rejected option conflicts with a principle, the
+ADR still binds, so a change that breaks it is still a violation; report the conflict as a
+driver shift, a candidate for amending the ADR.
+
 ## Review
 
 Read the accepted ADRs and decide which the change engages. List them in the report header

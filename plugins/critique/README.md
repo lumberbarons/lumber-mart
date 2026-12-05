@@ -6,7 +6,7 @@ A plugin providing review skills for code, tests, and documentation. Produces st
 
 Focused review skills, each operating on a path you specify:
 
-- **review-code** — one reviewer makes two passes: correctness (defects it can trace to a failing input or state, including retry and existing-data hazards), then design (single responsibility, abstraction levels, testability, meaningful naming, API design, error handling strategy). `--lens design|correctness` runs one lens
+- **review-code** — one reviewer makes two passes: correctness (defects it can trace to a failing input or state, including retry and existing-data hazards), then design (single responsibility, abstraction levels, testability, meaningful naming, API design, error handling strategy). `--lens design|correctness` runs one lens. When the project has a `docs/principles.md` (decisions plugin), its trust model decides what counts as attacker-controlled input, and findings that only defend an accepted risk or a non-goal are dropped
 - **review-tests** — whether tests would actually catch a regression: falsifiability, isolation hazards, dead expectations, tautologies, coverage gaps. Deliberately short for the same reason as review-docs (see `evals/critique/review-tests/` in the marketplace repo for the benchmark that settled this)
 - **review-docs** — README and agent-instructions file (CLAUDE.md, AGENTS.md, AGENTS.override.md, and configured instruction sources) accuracy, drift against the codebase, and context cost. Deliberately short: it states severity discipline and local policy, and leaves the review itself to the model's judgement (see `evals/critique/review-docs/` in the marketplace repo for the benchmark that settled this)
 

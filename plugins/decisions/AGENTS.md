@@ -3,6 +3,7 @@ Architectural Decision Record (ADR) and research creation and maintenance toolin
 | Directory | What | When to read |
 |-----------|------|--------------|
 | `skills/` | Skill definitions (SKILL.md files) | Adding or modifying ADR or research skills |
+| `skills/create-principles/` | Writes or amends `docs/principles.md` from its template, and reports the ADRs it argues against | Changing what the principles hold or how the other skills read them |
 | `skills/create-adr/` | Scaffolds an ADR from the MADR template, or refines a proposed one by interviewing its decider, with `adr.py` to check it, move it to accepted and apply its back-links | Changing the ADR format, the checker, the drafting workflow, or how a proposed ADR is refined |
 | `skills/approve-adr/` | Reviews a proposed ADR on substance, accepts it, and registers it where agents will read it | Changing the review questions, the verdict vocabulary, or what acceptance does |
 | `skills/create-research/` | Scaffolds `docs/research/NNNN-slug.md` and checks it, checker-enforced | Changing the research format, the checker, or the investigation workflow |
@@ -35,6 +36,11 @@ existed lack them, and `backlinks` inserts `amended-by` into such an ADR when it
 `Pros and Cons of the Options` is likewise optional and held in order only when present.
 The size warning in `check` goes to stderr and never fails the check, so gates that look for
 `ok` are unaffected.
+
+`docs/principles.md` is written only by `create-principles`; the other skills read it where they
+read ADRs, or before reviewing. The principles discount drivers; they never excuse breaking an
+accepted ADR. Keep that wording in step across `create-adr`, `approve-adr`, `review-policy`,
+lightspec's `draft-spec` and `approve-spec`, and critique's `review-code`.
 
 `create-adr` writes a `proposed` ADR and edits nothing else. Acceptance is what makes an ADR
 bind, so everything that makes it bind happens in `approve-adr`, and only there: moving the status,
