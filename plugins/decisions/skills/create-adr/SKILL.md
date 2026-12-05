@@ -89,6 +89,13 @@ condition has been met, say so and suggest `create-research` to refresh it. No r
 fine for a well-understood question (`research: []`); if the choice hinges on facts nobody
 has established, say so and offer `create-research` rather than inventing the evidence.
 
+Then read `docs/principles.md` if it exists. Its ranking settles a conflict between drivers. A
+driver that defends against one of its accepted risks or serves one of its non-goals does not
+count: leave it out, and add no option or invariant for it. If the outcome goes against a
+principle, name the principle in the Decision Outcome and say why. The principles weigh
+drivers; they do not override an accepted ADR, which binds until a new ADR amends or supersedes
+it.
+
 ### 3. Scope it to one decision
 
 Write the one-sentence summary before anything else. It is the test of scope, and it
@@ -182,13 +189,15 @@ Create step 6 before interviewing anyone about a half-filled file.
 ### 2. Find what is weak
 
 Read the whole ADR, the accepted ADRs in the same area (cited or not), the research it
-cites, and the code it governs. A question the repository answers is not a question: if
-the ADR contradicts the code, an ADR or a finding, put that to the user as a finding.
+cites, `docs/principles.md` if it exists, and the code it governs. A question the
+repository answers is not a question: if the ADR contradicts the code, an ADR or a finding,
+put that to the user as a finding.
 
 Look for what would change how a future reader judges a change: a decision a diff cannot
 be checked against, platitude drivers, strawman options, an outcome that does not say
 which drivers tipped it, consequences with no real cost, invariants no reviewer could
-cite, unclear scope, a conflict with an accepted ADR or a wrong `supersedes`/`amends`,
+cite, unclear scope, a conflict with an accepted ADR or a wrong `supersedes`/`amends`, a
+driver the principles discount or an outcome against a principle that does not name it,
 evidence resting on `Low`-confidence or unconfirmed research, and no condition for
 revisiting. Wording, section order and formatting are not worth the decider's attention.
 

@@ -55,8 +55,17 @@ delegate. A branch or focused change review goes to one reviewer with the comple
 the surrounding code, so it can trace interactions across files — do not split it by file,
 directory or lens, even when a path narrowed the scope. An exploratory audit across a codebase
 may split among reviewers by coherent subsystem, each applying both lenses to its whole
-subsystem. Give every reviewer both lens sections below (with `--lens`, only that one).
-Reviewers read statically and do not execute project code.
+subsystem. Give every reviewer both lens sections below (with `--lens`, only that one), and the
+Project principles section when the project has the file. Reviewers read statically and do not
+execute project code.
+
+## Project principles
+
+If `docs/principles.md` exists, read it before reviewing. Its trust model decides what counts as
+attacker-controlled: an input it trusts, such as agent output, project code or the project's own
+configuration, is not one, so a path from it is not a security P1. A finding whose only
+consequence is a risk the principles accept, or one of their non-goals, is not a finding. Where a
+priority there calls for generality, its absence is not speculative.
 
 ## Design lens
 

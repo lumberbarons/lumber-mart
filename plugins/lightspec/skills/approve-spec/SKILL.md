@@ -60,13 +60,15 @@ its status, or execute project code.
 
 Read the whole spec, then what it should be judged against: the accepted ADRs
 bearing on the feature (`docs/adr`, `docs/decisions` or `docs/adrs`), including any
-the spec did not cite; the research it cites, and any it should have; and enough of
-the code it names to tell whether the work items are plausible.
+the spec did not cite; `docs/principles.md` if it exists; the research it cites, and
+any it should have; and enough of the code it names to tell whether the work items
+are plausible.
 
 | Section | The question | A real finding looks like |
 |---|---|---|
 | Description | Is this worth doing **now**? | The stated reason is decoration, or the problem is asserted rather than evidenced. |
 | Prior Decisions | Does it contradict an accepted decision, or quietly make one nobody recorded? | An ADR that constrains this and went uncited; a choice whose consequences outlive this feature, made in passing. |
+| Principles | Does it spend work on what the principles accept or rule out, or go against a priority without saying so? | A story or work item that only defends against an accepted risk or serves a non-goal; a trade-off settled against the ranking with no Assumption saying why. |
 | Research | Does a story rest on a claim the cited research does not support, or rates `Low`? | A cited finding that says less than the spec assumes; a `draft` or `superseded` document; a factual premise no research backs. `- None` is fine unless the spec turns on a fact nobody established. |
 | Out of Scope | Is the boundary defensible, or drawn to make the spec easy? | Something excluded that the feature does not work without. |
 | Assumptions | Which assumption, if wrong, invalidates the spec — and is it written down? | The load-bearing guess is missing while harmless ones are listed. |

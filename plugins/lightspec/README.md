@@ -13,7 +13,9 @@ The process this serves is **research → ADR → spec → approve → implement
   (`lightspec.py`) owns the format so every spec comes out identical; the skill supplies the
   judgment. Given a Draft spec instead, it interviews the author about the rough edges — vague
   terms, missing edge cases, load-bearing guesses, sections that disagree — with a recommended
-  answer for each question, and writes the answers back. Specs stay at `Draft`.
+  answer for each question, and writes the answers back. Specs stay at `Draft`. When the project
+  has a `docs/principles.md` (decisions plugin), its ranking settles trade-offs and work that only
+  defends an accepted risk or serves a non-goal is left out; approve-spec checks the same.
 - **approve-spec** — reviews a Draft spec the way someone who has to live with it would, and
   either moves it to `Accepted` or sends it back with blocking objections. A fresh, read-only
   subagent reviews without the drafting conversation; the calling agent validates the spec
