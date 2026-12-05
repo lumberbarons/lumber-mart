@@ -12,7 +12,7 @@ trade-offs again, and the model's defaults win the argument: maximal security, c
 durability and proof. The principles set the weights; ADRs still make the choices.
 
 The file is the user's. Write only what they confirm, never move a principle as a side effect,
-and edit no other file except the pointer in the agent instructions. Without the file, the
+and edit no other file except to add the pointer to the agent instructions. Without the file, the
 other skills behave as they always have.
 
 ## What belongs in it
@@ -71,8 +71,9 @@ The report goes to the user, not into a file, and you edit no ADR: an accepted A
 new one, written with create-adr, amends or supersedes it.
 
 **Pointer.** Make sure the repository's agent instructions point at the file, in the files each
-agent actually loads (the same files approve-adr registers ADRs in). Add one line if none exists,
-for example: "`docs/principles.md` ranks this project's priorities and states its trust model,
+agent actually loads (the same files approve-adr registers ADRs in). Where none points at it, add
+one line; if the repository has no agent-instructions file at all, create a root `AGENTS.md`
+holding it. For example: "`docs/principles.md` ranks this project's priorities and states its trust model,
 accepted risks and non-goals. Read it before proposing an architectural change, writing a spec
 or reviewing for security."
 
