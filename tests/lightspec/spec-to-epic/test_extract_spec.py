@@ -145,8 +145,9 @@ class IsolatedInstallTests(unittest.TestCase):
         self.spec.write_text(MINIMAL, encoding="utf-8")
 
     def run_script(self, script: str, *args: str) -> subprocess.CompletedProcess:
+        # Ignore Python environment overrides so they cannot hide bytecode writes.
         return subprocess.run(
-            [sys.executable, str(self.skill / "scripts" / script), *args],
+            [sys.executable, "-E", str(self.skill / "scripts" / script), *args],
             cwd=self.repo, text=True, capture_output=True, check=False,
         )
 
@@ -199,6 +200,7 @@ class IsolatedInstallTests(unittest.TestCase):
         self.assertIn("`webui/src/App.tsx`", page["where"])
         self.assertIn("The signed-in navigation links to the watchlist.", page["done-when"])
         self.assertEqual(len(epic["done-when"]), 2)
+        self.assertFalse((self.skill / "scripts" / "__pycache__").exists())
 
     def test_citations_resolve_in_target_checkout_and_worktree(self) -> None:
         self.spec.write_text(MINIMAL.replace(
