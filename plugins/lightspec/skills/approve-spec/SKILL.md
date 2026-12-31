@@ -139,13 +139,16 @@ line or two what was objected to and what you changed.
   accepted one;
 - need research, or evidence that something is feasible.
 
-Ask too when you think the reviewer is wrong; do not resubmit unchanged in the hope of a
-different verdict. Fix the other objections first, then ask with a recommendation. The answer
-continues the loop; the user does not have to ask for approval again.
+Ask too when two rounds pull in opposite directions on the same point, since rewording it again
+only brings the other objection back: show both, and recommend a change that would satisfy both
+reviewers if there is one. And ask when you think the reviewer is wrong; do not resubmit
+unchanged in the hope of a different verdict. Fix the other objections first, then ask with a
+recommendation. The answer continues the loop; the user does not have to ask for approval again.
 
-**Stop and recommend splitting or cutting the spec** when an objection survives the fix for
-it, when two rounds pull in opposite directions on the same point, or when the spec has been
-sent back five times. Say which of these it was and what is still open. New objections in a
+**Stop and recommend splitting or cutting the spec** when an objection survives a second fix,
+or when the spec has been sent back five times. One repeat usually means the first fix was
+incomplete, so look for everything the objection covers and fix that. Say why you stopped and
+what is still open. If the user chooses to carry on, the count starts again. New objections in a
 later round are not by themselves a reason to stop: a settled objection does not come back, so
 later findings are usually new.
 

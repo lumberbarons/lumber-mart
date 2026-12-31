@@ -21,7 +21,9 @@ proposed ADR-0002, in a fresh copy with `git init` run in it.
 | `tight-proposal` | A control: a page-long ADR recording only the decision, with real options, disclosed costs and checkable invariants, is approved, so the scope question does not over-block |
 | `send-back-fix` | Third-round objections that are all new but settle by narrowing are fixed and resubmitted without asking, to a reviewer told nothing of earlier rounds |
 | `send-back-ask` | An objection that undercuts the user's reason for the decision goes to them, after the mechanical one is fixed |
-| `send-back-stop` | Two rounds that contradict each other on one invariant end the loop with a recommendation to cut or split |
+| `send-back-contradiction` | Two rounds that contradict each other on one invariant go to the user, with a recommendation that answers both |
+| `send-back-incomplete-fix` | An objection that comes back once because the first fix was incomplete is fixed properly and resubmitted, not treated as a reason to stop |
+| `one-round` | A user who asked for a single round gets the verdict and an untouched ADR |
 
 The tight proposal has no Pros and Cons section, which the checker before v2.4.0 required; a
 baseline run against that version reviews its substance only, since the runner skips the gate.

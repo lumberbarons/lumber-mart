@@ -53,7 +53,7 @@ the body is long does not fail the gate; the reviewer judges size.
 Start one read-only reviewer in a fresh context with no inherited conversation. Give it
 only the absolute ADR path, the repository root, and this skill's path, with instructions
 to perform steps 3–5 and return the verdict and findings described in step 5. It must not
-delegate again or run steps 1–2 or 6–8.
+delegate again or run any step marked for the calling agent.
 
 Do not pass the writing or refinement conversation, a summary of it, suggested concerns,
 or an expected verdict. Use the harness's controls to disable conversation inheritance;
@@ -189,12 +189,13 @@ and resubmit without checking in first. If the user asked for a review only, or 
 round, report the verdict and stop instead.
 
 **Fix and resubmit** when an objection can be settled within what the user has already
-decided. Cut first: remove or narrow the claim it quotes, or move the material to its own ADR
-or to the spec, before adding a sentence. Added text is new material the next reviewer has not
-seen. After editing, make every place that states a changed rule agree. Then run again from
-step 2 with a fresh reviewer, dispatched exactly as the first was: it is not told that there
-were earlier rounds or what they found. Keep those findings yourself. Between rounds, tell the
-user in a line or two what was objected to and what you changed.
+decided. Cut first: remove or narrow the claim it quotes, or take design detail out for the
+spec, before adding a sentence. Added text is new material the next reviewer has not seen.
+Often no spec exists yet, so list the detail you took out in your report; otherwise it may
+survive nowhere. After editing, make every place that states a changed rule agree. Then run
+again from step 2 with a fresh reviewer, dispatched exactly as the first was: it is not told
+that there were earlier rounds or what they found. Keep those findings yourself. Between
+rounds, tell the user in a line or two what was objected to and what you changed.
 
 **Ask the user, then resume** when settling an objection would:
 
@@ -203,13 +204,16 @@ user in a line or two what was objected to and what you changed.
 - need new research, which is what the Needs research first verdict means;
 - narrow, amend or supersede an accepted ADR in a way the draft does not already imply.
 
-Ask too when you think the reviewer is wrong; do not resubmit unchanged in the hope of a
-different verdict. Fix the other objections first, then ask with a recommendation. The answer
-continues the loop; the user does not have to ask for approval again.
+Ask too when two rounds pull in opposite directions on the same point, since rewording it again
+only brings the other objection back: show both, and recommend a wording that would satisfy both
+reviewers if there is one. And ask when you think the reviewer is wrong; do not resubmit
+unchanged in the hope of a different verdict. Fix the other objections first, then ask with a
+recommendation. The answer continues the loop; the user does not have to ask for approval again.
 
 **Stop and recommend splitting the ADR or cutting it to the decision** when an objection
-survives the fix for it, when two rounds pull in opposite directions on the same point, or
-when the ADR has been sent back five times. Say which of these it was and what is still open.
+survives a second fix, or when the ADR has been sent back five times. One repeat usually means
+the first fix was incomplete, so look for everything the objection covers and fix that. Say why
+you stopped and what is still open. If the user chooses to carry on, the count starts again.
 New objections in a later round are not by themselves a reason to stop: a settled objection
 does not come back, so later findings are usually new.
 
