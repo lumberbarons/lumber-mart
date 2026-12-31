@@ -1,6 +1,6 @@
 ---
 name: approve-spec
-description: Review a drafted feature spec in a fresh subagent on its substance — is it worth doing now, is the scope honest, are the stories real, could a stranger falsify the done-when list, does it contradict a recorded decision — then either move it to Accepted or send it back with blocking objections. Use only when the user explicitly asks to approve, accept or sign off a spec — "approve this spec", "accept spec 009", "sign this off", "can we build from this". Accepting changes the spec's status, so do not use it to answer "is this spec any good", to critique a draft, or to sharpen one (that is draft-spec on a Draft spec). Reviews specs, not code.
+description: Review a drafted feature spec in a fresh subagent on its substance — is it worth doing now, is the scope honest, are the stories real, could a stranger falsify the done-when list, does it contradict a recorded decision — then move it to Accepted. If the review sends it back, fix the objections and resubmit to a fresh reviewer until it is approved or needs the user's decision. Use only when the user explicitly asks to approve, accept or sign off a spec — "approve this spec", "accept spec 009", "sign this off", "can we build from this". It edits the spec to settle objections and changes its status, so do not use it to answer "is this spec any good", to critique a draft, or to sharpen one (that is draft-spec on a Draft spec). Reviews specs, not code.
 argument-hint: The spec to approve — path or number
 ---
 
@@ -99,7 +99,7 @@ complete the review, say so rather than choosing an approving verdict.
 ## 5. Record and report — calling agent
 
 Wait for the reviewer. A failed or incomplete review is not an approval; do not
-substitute your own judgment or repair the spec to make it pass.
+substitute your own judgment. Send back and Needs an ADR first go to step 6.
 
 For the two approving verdicts only, first confirm the spec's contents match what
 you dispatched and its status is still `Draft` — a verdict on one revision does not
@@ -115,16 +115,38 @@ Lead the report with the verdict, then the findings ordered by how much they cha
 what gets built, then what the reviewer checked against, so the user can judge
 whether its grounding was thin. Say whether the status moved.
 
-## After a rejection — calling agent
+If the spec was revised along the way, the user is accepting text they have not read: say how
+many rounds it took and, for each, what was objected to and what changed in the spec.
 
-Revise only if the user asks for fixes, as a separate authoring step, and cut
-before adding: settle each objection by narrowing or removing what it quotes, or by
-moving material to its own spec or ADR. Stop for the user before revising if a
-blocker needs a scope change, a new ADR or feasibility evidence.
+## 6. After a send-back — calling agent
 
-When the user asks to retry, run the review again from step 1 with a fresh
-reviewer, keeping the earlier findings in the calling context, and report which
-objections were resolved, which recur and which are new. When most of the blocking
-objections are new rather than recurring, the spec is too large to converge — each
-review samples a different part of it — so say so and recommend cutting or
-splitting it before another round. Leave the spec at `Draft` between rounds.
+Being asked to approve a spec includes being asked to fix what the review finds, so revise
+and resubmit without checking in first. If the user asked for a review only, or a single
+round, report the verdict and stop instead.
+
+**Fix and resubmit** when an objection can be settled within what the user has already
+decided. Cut before adding: narrow or remove what it quotes. After editing, make every
+section that states a changed behaviour agree. Then run again from the `check` in step 1 with
+a fresh reviewer, dispatched exactly as the first was: it is not told that there were earlier
+rounds or what they found. Keep those findings yourself. Between rounds, tell the user in a
+line or two what was objected to and what you changed.
+
+**Ask the user, then resume** when settling an objection would:
+
+- change the scope, or move work into its own spec;
+- reverse one of the user's answers, or show that an answer rested on something untrue;
+- need a new ADR, which is what the Needs an ADR first verdict means, or go against an
+  accepted one;
+- need research, or evidence that something is feasible.
+
+Ask too when you think the reviewer is wrong; do not resubmit unchanged in the hope of a
+different verdict. Fix the other objections first, then ask with a recommendation. The answer
+continues the loop; the user does not have to ask for approval again.
+
+**Stop and recommend splitting or cutting the spec** when an objection survives the fix for
+it, when two rounds pull in opposite directions on the same point, or when the spec has been
+sent back five times. Say which of these it was and what is still open. New objections in a
+later round are not by themselves a reason to stop: a settled objection does not come back, so
+later findings are usually new.
+
+The spec stays at `Draft` until a reviewer approves the exact contents on disk.

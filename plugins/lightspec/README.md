@@ -17,7 +17,10 @@ The process this serves is **research → ADR → spec → approve → implement
   has a `docs/principles.md` (decisions plugin), its ranking settles trade-offs and work that only
   defends an accepted risk or serves a non-goal is left out; approve-spec checks the same.
 - **approve-spec** — reviews a Draft spec the way someone who has to live with it would, and
-  either moves it to `Accepted` or sends it back with blocking objections. A fresh, read-only
+  moves it to `Accepted` when it passes. When it is sent back, the calling agent fixes the
+  objections and resubmits it to a new reviewer. It asks the user when a fix would change what
+  they decided, and stops with a recommendation to split or cut when the rounds are not
+  converging. Ask for "one round" or "just the review" to skip the fixes. A fresh, read-only
   subagent reviews without the drafting conversation; the calling agent validates the spec
   and records the verdict. One question per section; a finding that would not hold up the
   work is not a finding.
@@ -41,7 +44,7 @@ The process this serves is **research → ADR → spec → approve → implement
 | Skill | Description | Model-Invocable |
 |-------|-------------|-----------------|
 | `draft-spec` | Draft a feature spec into `specs/NNN-slug/spec.md`, or revise a Draft spec through an interview | Yes |
-| `approve-spec` | Review a Draft spec on substance; accept or send back | Yes |
+| `approve-spec` | Review a Draft spec on substance; fix and resubmit until accepted | Yes |
 | `spec-to-epic` | File an Accepted spec as a hew epic with child issues | Yes |
 
 Skill names are agent-neutral. Agents that resolve skills by name (opencode, codex) call them
@@ -52,7 +55,7 @@ directly; Claude Code prefixes the plugin name (`/lightspec:draft-spec`).
 ```
 draft-spec "Price Drop Watchlist"          # produce specs/NNN-slug/spec.md at Draft
 draft-spec 009                             # clarify a Draft's rough edges; stays Draft
-approve-spec 009                           # substance review; moves to Accepted or sends back
+approve-spec 009                           # substance review; fixes and resubmits until Accepted
 spec-to-epic 009                           # file it in hew as an epic with children
 
 spec-to-epic specs/001-x/spec.md           # by path instead of number
@@ -66,7 +69,7 @@ research + ADR (decisions plugin) ─→ draft-spec ─→ approve-spec ─→ s
 ```
 
 Each skill hands off at a file or tracker boundary and stops: draft-spec never approves, never
-files; approve-spec never edits the spec it reviewed; spec-to-epic never starts the work. The
+files; approve-spec's reviewer never edits the spec; spec-to-epic never starts the work. The
 chain is safe to stop at any link, and each link is invocable on its own.
 
 ## The format

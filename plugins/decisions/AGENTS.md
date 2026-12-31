@@ -46,5 +46,8 @@ lightspec's `draft-spec` and `approve-spec`, and critique's `review-code`.
 bind, so everything that makes it bind happens in `approve-adr`, and only there: moving the status,
 marking the ADRs it supersedes or amends, linking cited research back, the index entry and the registration in
 the agent instructions. `approve-adr` must never run automatically after `create-adr`, and its
-substance review runs in a fresh, read-only subagent with no inherited conversation. Refining
-a proposed ADR (`create-adr` on a proposed ADR) edits it on the user's answers but never moves its status.
+substance review runs in a fresh, read-only subagent with no inherited conversation. After a send-back
+the calling agent revises the ADR and resubmits it to a new reviewer who is told nothing of the earlier
+rounds. When it fixes, asks or stops is worded the same way in lightspec's `approve-spec`; keep the two in
+step. Refining a proposed ADR (`create-adr` on a proposed ADR) edits it on the user's answers but never
+moves its status.

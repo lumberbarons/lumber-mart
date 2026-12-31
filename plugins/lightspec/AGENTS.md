@@ -3,7 +3,7 @@ The lightspec spec pipeline: draft, approve, and file a feature spec as trackabl
 | Directory | What | When to read |
 |-----------|------|--------------|
 | `skills/draft-spec/` | Drafts a spec into `specs/NNN-slug/spec.md`, checker-enforced, or revises a Draft spec by interviewing its author | Changing the spec format, the checker, the drafting workflow, or how interview answers are folded into a spec |
-| `skills/approve-spec/` | Reviews a Draft spec on substance, moves it to Accepted | Changing the review questions or the verdict vocabulary |
+| `skills/approve-spec/` | Reviews a Draft spec on substance, moves it to Accepted | Changing the review questions, the verdict vocabulary, or what happens after a send-back |
 | `skills/spec-to-epic/` | Files an Accepted spec as a hew epic with one child per work item | Changing the mapping to hew's body conventions or the plan schema |
 | `README.md` | Pipeline overview | Understanding what lightspec does |
 
@@ -23,8 +23,10 @@ the calling agent gates the input and records the verdict for the unchanged spec
 
 `draft-spec` edits a spec but never moves its status: revising works only on `Draft`, keeps `check`
 green after every write, and has no log of questions to keep because the checker holds the section
-list shut — answers are folded into the body and history lives in version control. `approve-spec`
-never edits what it reviews.
+list shut — answers are folded into the body and history lives in version control. In
+`approve-spec` the reviewer never edits; the calling agent revises the spec after a send-back and
+resubmits it to a new reviewer who is told nothing of the earlier rounds. When it fixes, asks or
+stops is worded the same way in the decisions plugin's `approve-adr`; keep the two in step.
 
 `spec-to-epic` gates on `Accepted` before filing: a Draft spec's issues are a quiet way of
 building from something nobody signed off on. It copies explicit work item

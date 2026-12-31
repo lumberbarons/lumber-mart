@@ -52,7 +52,7 @@ Research and Architectural Decision Record (ADR) authoring, maintenance, and enf
 |-----------|------|-------------|
 | `decisions:create-principles` | Skill | Write or amend `docs/principles.md`, the project's ranked priorities, trust model, accepted risks and non-goals, mined from the accepted ADRs and confirmed by interview; reports the ADRs the principles argue against |
 | `decisions:create-adr` | Skill | Create a new `proposed` ADR from a MADR template, researching context from the codebase, checker-enforced; or refine a proposed one by interviewing the decider about its weak points and writing the answers back |
-| `decisions:approve-adr` | Skill | Review a proposed ADR on substance in a fresh subagent, then accept it, apply its supersede and research back-links, and register it in the project's active agent instructions |
+| `decisions:approve-adr` | Skill | Review a proposed ADR on substance in a fresh subagent, fixing and resubmitting it if it is sent back, then accept it, apply its supersede and research back-links, and register it in the project's active agent instructions |
 | `decisions:create-research` | Skill | Investigate a question and record it in `docs/research/NNNN-slug.md` with per-finding confidence and cited sources, checker-enforced, ahead of an ADR or a spec |
 | `decisions:review-policy` | Skill | Review a code change (working diff, PR, or path) against the accepted ADRs, flagging violations, invariant erosions, drift toward rejected options, and driver-shift candidates for ADR revisit |
 

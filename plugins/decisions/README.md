@@ -17,7 +17,7 @@ The output is MADR-style (Markdown Architecture Decision Records) with rich fron
 |-------|-------------|-----------------|
 | `create-principles` | Write or amend `docs/principles.md` — ranked priorities, trust model, accepted risks and non-goals — drafted from what the accepted ADRs already show and confirmed by interview; reports the accepted ADRs the principles argue against and edits none of them | Yes |
 | `create-adr` | Create a new `proposed` ADR from a standard MADR template, researching context from the codebase, or refine a proposed one by interviewing the decider about its weak points and writing the answers back; leaves it `proposed` and edits nothing else | Yes |
-| `approve-adr` | Review a proposed ADR on substance in a fresh subagent, then accept it: move it to `accepted`, mark the ADRs it supersedes, link the research it cites back, update the index and register it in the repository's active agent instructions | Yes |
+| `approve-adr` | Review a proposed ADR on substance in a fresh subagent, fixing and resubmitting it if it is sent back, then accept it: move it to `accepted`, mark the ADRs it supersedes, link the research it cites back, update the index and register it in the repository's active agent instructions | Yes |
 | `create-research` | Investigate a question and record it in `docs/research/NNNN-slug.md` with per-finding confidence and cited sources, in a script-enforced format, ahead of an ADR or a spec | Yes |
 | `review-policy` | Review a code change (working diff, PR, or path) against the accepted ADRs and report violations, invariant erosions, drift toward rejected options, and driver-shift candidates for ADR revisit | Yes |
 
@@ -35,7 +35,7 @@ create-adr adopt trunk-based development with short-lived feature flags
 create-adr replace the custom retry wrapper with Temporal workflows
 
 create-adr refine 7             # interview the decider about proposed ADR-0007, then write the answers back
-approve-adr 7                   # review ADR-0007 in a fresh subagent and, if it passes, accept it
+approve-adr 7                   # review ADR-0007, fix and resubmit until it passes, accept it
 
 create-research does the nightly export lose rows when the database fails over
 create-research compare SQS and Redis lists against our job-loss requirement
@@ -104,7 +104,7 @@ Research is cited only when its status is `complete`; `superseded` research is f
 
 ## Lifecycle
 
-`create-adr` writes the ADR as `proposed`, which is not policy: `review-policy` ignores it and nothing else is edited. Refining it with `create-adr` is an optional interview that sharpens it. `approve-adr` is the gate: a fresh, read-only subagent reviews it without the conversation that wrote it, and only on an approving verdict does the calling agent accept it. Acceptance moves `status` and `date`, marks any ADR it `supersedes` as `superseded` (naming this one in `superseded-by`), names this one in the `amended-by` of any ADR it `amends`, adds this ADR's id to each cited research document's `related`, updates the index and registers it. Both steps run only because a person asked; an author who approves their own work has not been reviewed. Once accepted an ADR is append-only: a changed mind is a new ADR that supersedes it, or amends the part that changed.
+`create-adr` writes the ADR as `proposed`, which is not policy: `review-policy` ignores it and nothing else is edited. Refining it with `create-adr` is an optional interview that sharpens it. `approve-adr` is the gate: a fresh, read-only subagent reviews it without the conversation that wrote it, and only on an approving verdict does the calling agent accept it. When the ADR is sent back, the calling agent fixes the objections and resubmits it to a new reviewer. It asks the user when a fix would change what they decided, and stops with a recommendation to split or cut when the rounds are not converging. Ask for "one round" or "just the review" to get the verdict without the fixes. Acceptance moves `status` and `date`, marks any ADR it `supersedes` as `superseded` (naming this one in `superseded-by`), names this one in the `amended-by` of any ADR it `amends`, adds this ADR's id to each cited research document's `related`, updates the index and registers it. Both steps run only because a person asked; an author who approves their own work has not been reviewed. Once accepted an ADR is append-only: a changed mind is a new ADR that supersedes it, or amends the part that changed.
 Policy reviews use parallel reviewers when delegation is available and review the same ADRs sequentially when it is not.
 
 ## Bundled Resources
