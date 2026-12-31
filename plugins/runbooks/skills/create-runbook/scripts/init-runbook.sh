@@ -46,13 +46,13 @@ if [ ${#RUNBOOK_NAME} -gt 64 ]; then
   exit 1
 fi
 
-if ! echo "$RUNBOOK_NAME" | grep -qE '^[a-z0-9-]+$'; then
+if ! grep -qE '^[a-z0-9-]+$' <<<"$RUNBOOK_NAME"; then
   echo "Error: Runbook name must contain only lowercase letters, digits, and hyphens."
   echo "  Got: $RUNBOOK_NAME"
   exit 1
 fi
 
-if echo "$RUNBOOK_NAME" | grep -qE '(^-|-$|--)'; then
+if grep -qE '(^-|-$|--)' <<<"$RUNBOOK_NAME"; then
   echo "Error: Runbook name cannot start/end with a hyphen or contain consecutive hyphens."
   echo "  Got: $RUNBOOK_NAME"
   exit 1

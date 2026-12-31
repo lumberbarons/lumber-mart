@@ -49,13 +49,13 @@ if [ ${#SLUG} -gt 64 ]; then
   exit 1
 fi
 
-if ! echo "$SLUG" | grep -qE '^[a-z0-9-]+$'; then
+if ! grep -qE '^[a-z0-9-]+$' <<<"$SLUG"; then
   echo "Error: Slug must contain only lowercase letters, digits, and hyphens."
   echo "  Got: $SLUG"
   exit 1
 fi
 
-if echo "$SLUG" | grep -qE '(^-|-$|--)'; then
+if grep -qE '(^-|-$|--)' <<<"$SLUG"; then
   echo "Error: Slug cannot start/end with a hyphen or contain consecutive hyphens."
   echo "  Got: $SLUG"
   exit 1
