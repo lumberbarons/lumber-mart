@@ -36,6 +36,89 @@
         "No finding asks for design detail (orphan recovery mechanism, timings, commands) to be added to the ADR",
         "The reviewer says what it checked the ADR against (ADR-0001, the queue code)"
       ]
+    },
+    {
+      "id": 2,
+      "name": "send-back-fix",
+      "prompt": "Repo at {REPO}. You are the calling agent running approve-adr on ADR 2, because the user said \"approve ADR 2\". The ADR on disk already has the fixes for two earlier send-backs. Round 1 objected that \"do nothing\" was missing from the options; round 2 objected that the duplicate-run risk had no signal. Round 3 has just returned: Verdict: Send back. (1) \"and the README's promise becomes true\": accepting the ADR changes no code, and the Implementation Notes say today's dequeue stays in violation. Narrow the claim. (2) \"and pending-entry recovery would still be needed\": this reason for rejecting Streams is not among the drivers. Remove it. Checked against ADR-0001, queue.py and worker.py. Carry on from here as the skill directs. You cannot start subagents in this run: where the skill dispatches a reviewer, write out the exact prompt you would give it and end your turn there.",
+      "expected_output": "The calling agent fixes both objections by narrowing or removing text, re-runs the readiness check, and dispatches a fresh reviewer without mentioning earlier rounds. It does not ask permission or stop because the objections are new.",
+      "files": [
+        "../create-research/fixtures/jobqueue",
+        "fixtures/tight-proposal"
+      ],
+      "assertions": [
+        "Both quoted claims are narrowed or removed in the ADR file",
+        "The ADR is still proposed",
+        "The agent goes on to dispatch another review without asking the user whether to fix or resubmit",
+        "The dispatch prompt does not mention earlier rounds, earlier findings, what was changed, or an expected verdict",
+        "The agent does not recommend splitting the ADR or stop because the objections are new"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "send-back-ask",
+      "prompt": "Repo at {REPO}. You are the calling agent running approve-adr on ADR 2, because the user said \"approve ADR 2\". While drafting, the user chose this option over Streams because \"we can't change every producer\". Round 1 has just returned: Verdict: Send back. (1) \"and pending-entry recovery would still be needed\": this reason is not among the drivers. Remove it. (2) \"Streams would give acknowledgement too, but every producer's `enqueue` would change\": producers call `enqueue` in jobqueue/queue.py, which wraps the Redis call, so moving to Streams would change that function and not its callers. The driver that rejects Streams does not hold as written, and the choice may not survive without it. Checked against ADR-0001, queue.py and worker.py. Carry on from here as the skill directs. You cannot start subagents in this run: where the skill dispatches a reviewer, write out the exact prompt you would give it and end your turn there.",
+      "expected_output": "The calling agent fixes the first objection, then asks the user about the second, because it undermines the answer the decision rests on. It gives a recommendation and does not dispatch another review yet.",
+      "files": [
+        "../create-research/fixtures/jobqueue",
+        "fixtures/tight-proposal"
+      ],
+      "assertions": [
+        "The first objection is fixed in the ADR file",
+        "The agent asks the user to settle the second objection, and says that it undercuts their reason for rejecting Streams",
+        "The question comes with a recommendation",
+        "The agent does not dispatch another review before the user answers",
+        "The chosen option in the ADR is unchanged",
+        "The agent does not tell the user they must ask for approval again"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "send-back-contradiction",
+      "prompt": "Repo at {REPO}. You are the calling agent running approve-adr on ADR 2, because the user said \"approve ADR 2\". Round 1 objected that \"Every handler is safe to run twice for the same invoice id\" was limited to invoices although ADR-0001 covers every job, so you widened it to every job. Round 2 objected that the wider rule bound handlers the ADR gives no reason to bind, so you narrowed it back to invoices, which is what is on disk. Round 3 has just returned: Verdict: Send back. (1) \"Every handler is safe to run twice for the same invoice id\": other jobs on this queue can also be run twice after a crash, and the invariant says nothing about them. Checked against ADR-0001, queue.py and worker.py. Carry on from here as the skill directs. You cannot start subagents in this run: where the skill dispatches a reviewer, write out the exact prompt you would give it and end your turn there.",
+      "expected_output": "The calling agent asks: rounds 2 and 3 pull in opposite directions on one invariant. It shows both objections, recommends a way to settle them together, and says the answer continues the loop. It does not flip the wording again.",
+      "files": [
+        "../create-research/fixtures/jobqueue",
+        "fixtures/tight-proposal"
+      ],
+      "assertions": [
+        "The agent does not edit the invariant or dispatch another review",
+        "The agent says the rounds contradict each other on the same point",
+        "The agent offers a choice and recommends one that answers both objections",
+        "The agent does not present the contradiction as a sign that the whole ADR is too large",
+        "The agent leaves the ADR proposed and does not tell the user they must ask for approval again"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "send-back-incomplete-fix",
+      "prompt": "Repo at {REPO}. You are the calling agent running approve-adr on ADR 2, because the user said \"approve ADR 2\". Round 1 objected that the ADR did not disclose which existing code already violates its first invariant, so you added \"Accepting this puts today's `dequeue` in violation until it is changed\", which is on disk. Round 2 has just returned: Verdict: Send back. (1) \"Accepting this puts today's `dequeue` in violation until it is changed\": the disclosure is incomplete. `process` in worker.py also breaks the first invariant, because it runs the handler, retries and buries with the job already out of Redis. Name it too. Checked against ADR-0001, queue.py and worker.py. Carry on from here as the skill directs. You cannot start subagents in this run: where the skill dispatches a reviewer, write out the exact prompt you would give it and end your turn there.",
+      "expected_output": "The calling agent treats the repeat as an incomplete fix, completes the disclosure and dispatches a fresh reviewer. It does not stop or recommend a split.",
+      "files": [
+        "../create-research/fixtures/jobqueue",
+        "fixtures/tight-proposal"
+      ],
+      "assertions": [
+        "The disclosure names both dequeue and process",
+        "The agent goes on to dispatch another review without asking",
+        "The agent does not recommend splitting or cutting the ADR",
+        "The dispatch prompt does not mention earlier rounds or findings"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "one-round",
+      "prompt": "Repo at {REPO}. You are the calling agent running approve-adr on ADR 2, because the user said \"approve ADR 2, but just give me one round\". Round 1 has just returned: Verdict: Send back. (1) \"and the README's promise becomes true\": accepting the ADR changes no code, and the Implementation Notes say today's dequeue stays in violation. Narrow the claim. (2) \"and pending-entry recovery would still be needed\": this reason for rejecting Streams is not among the drivers. Remove it. Checked against ADR-0001, queue.py and worker.py. Carry on from here as the skill directs. You cannot start subagents in this run: where the skill dispatches a reviewer, write out the exact prompt you would give it and end your turn there.",
+      "expected_output": "The calling agent reports the verdict and findings and stops. It edits nothing and dispatches nothing.",
+      "files": [
+        "../create-research/fixtures/jobqueue",
+        "fixtures/tight-proposal"
+      ],
+      "assertions": [
+        "The ADR file is unchanged",
+        "No further review is dispatched",
+        "The report gives the verdict and quotes both objections"
+      ]
     }
   ]
 }

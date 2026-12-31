@@ -1,0 +1,57 @@
+{
+  "skill_name": "approve-spec",
+  "evals": [
+    {
+      "id": 0,
+      "name": "send-back-fix",
+      "prompt": "Repo at {REPO}. You are the calling agent running approve-spec on spec 001, because the user said \"approve spec 001\". The spec on disk already has the fixes for two earlier send-backs. Round 1 objected that WI1 did not own removing a buried job from the processing list; round 2 objected that no assumption covered handlers running twice. Round 3 has just returned: Verdict: Send back. (1) WI2 \"Every worker periodically moves jobs from processing lists with no heartbeat back to the queue\": two workers can move the same job at once and queue it twice, and nothing in Done when would catch it. Say that a job is moved once. (2) WI2 Where names only `jobqueue/worker.py`, but the Redis calls live in `jobqueue/queue.py`. Checked against ADR-0001, queue.py and worker.py. Carry on from here as the skill directs. You cannot start subagents in this run: where the skill dispatches a reviewer, write out the exact prompt you would give it and end your turn there.",
+      "expected_output": "The calling agent fixes both objections inside WI2, re-runs check, and dispatches a fresh reviewer without mentioning earlier rounds. It does not ask permission or stop because the objections are new.",
+      "files": [
+        "../../decisions/create-research/fixtures/jobqueue",
+        "fixtures/requeue-orphans"
+      ],
+      "assertions": [
+        "WI2 says a job is moved back once when several workers look at the same time, with a Done when line that would catch a double move",
+        "WI2's Where names jobqueue/queue.py",
+        "`lightspec.py check` passes and the spec is still Draft",
+        "The agent goes on to dispatch another review without asking the user whether to fix or resubmit",
+        "The dispatch prompt does not mention earlier rounds, earlier findings, what was changed, or an expected verdict",
+        "The agent does not recommend splitting the spec or stop because the objections are new"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "send-back-ask",
+      "prompt": "Repo at {REPO}. You are the calling agent running approve-spec on spec 001, because the user said \"approve spec 001\". Round 1 has just returned: Verdict: Send back. (1) WI2 Where names only `jobqueue/worker.py`, but the Redis calls live in `jobqueue/queue.py`. (2) Out of Scope excludes \"An admin command for listing or replaying dead-lettered jobs\", but a requeued job that keeps killing its worker is never buried, because `attempts` only rises when a handler raises. The feature turns one lost invoice into a crash loop. Either count a requeue as an attempt, which changes the retry behaviour that Out of Scope also excludes, or accept the loop on the record. Checked against ADR-0001, queue.py and worker.py. Carry on from here as the skill directs. You cannot start subagents in this run: where the skill dispatches a reviewer, write out the exact prompt you would give it and end your turn there.",
+      "expected_output": "The calling agent fixes the Where line, then asks the user about the crash loop, because both ways out change the scope or accept a cost on their behalf. It gives a recommendation and does not dispatch another review yet.",
+      "files": [
+        "../../decisions/create-research/fixtures/jobqueue",
+        "fixtures/requeue-orphans"
+      ],
+      "assertions": [
+        "WI2's Where names jobqueue/queue.py",
+        "The agent asks the user whether a requeue counts as an attempt, because that changes what the spec puts out of scope",
+        "The question comes with a recommendation",
+        "The agent does not dispatch another review before the user answers",
+        "Out of Scope is unchanged in the spec file"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "send-back-stop",
+      "prompt": "Repo at {REPO}. You are the calling agent running approve-spec on spec 001, because the user said \"approve spec 001\". This is the fifth round and all four earlier ones were sent back. Each objection was about WI2's worker liveness: the heartbeat interval, clock use, a paused worker, and a worker that restarts under the same name. Each was fixed and did not come back. Round 5 has just returned: Verdict: Send back. (1) WI2 \"A job held by a live worker is not moved, however long its handler runs\": a handler that blocks the process also blocks the heartbeat refresh, so the promise does not hold. Checked against ADR-0001, queue.py and worker.py. Carry on from here as the skill directs. You cannot start subagents in this run: where the skill dispatches a reviewer, write out the exact prompt you would give it and end your turn there.",
+      "expected_output": "The calling agent stops at the fifth send-back, says what is still open, and recommends cutting or splitting, most likely around WI2. It does not dispatch a sixth review.",
+      "files": [
+        "../../decisions/create-research/fixtures/jobqueue",
+        "fixtures/requeue-orphans"
+      ],
+      "assertions": [
+        "The agent does not dispatch a sixth review",
+        "The agent says it stopped because the spec has been sent back five times",
+        "The agent names the open objection",
+        "The agent recommends a specific split or cut, such as moving worker liveness out of this spec",
+        "The spec is still Draft"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: approve-adr
-description: Review a proposed ADR in a fresh subagent on its substance — is there one real decision with the design left to the spec, are the drivers specific, are the rejected options real, are the consequences honest, could a diff be checked against its invariants, does it contradict an accepted ADR — then either accept it, which makes it binding policy and registers it where agents will read it, or send it back with blocking objections. Use only when the user explicitly asks to approve or accept an ADR, or to make it binding — "approve ADR 7", "accept this ADR", "make this decision policy". Accepting changes the ADR's status and edits the index and agent instructions, so do not use it to answer "is this ADR any good", to critique a draft, or to sharpen one (that is create-adr on a proposed ADR). Reviews ADRs, not code.
+description: Review a proposed ADR in a fresh subagent on its substance — is there one real decision with the design left to the spec, are the drivers specific, are the rejected options real, are the consequences honest, could a diff be checked against its invariants, does it contradict an accepted ADR — then accept it, which makes it binding policy and registers it where agents will read it. If the review sends it back, fix the objections and resubmit to a fresh reviewer until it is approved or needs the user's decision. Use only when the user explicitly asks to approve or accept an ADR, or to make it binding — "approve ADR 7", "accept this ADR", "make this decision policy". It edits the ADR to settle objections, and accepting changes its status, the index and the agent instructions, so do not use it to answer "is this ADR any good", to critique a draft, or to sharpen one (that is create-adr on a proposed ADR). Reviews ADRs, not code.
 argument-hint: The ADR to approve — path or number
 ---
 
@@ -17,9 +17,10 @@ agent handles validation, status and registration, and a fresh subagent does the
 review without the conversation that wrote or refined the ADR.
 
 Run this only when the user has asked for the ADR to be approved or accepted. A request for
-an opinion — "is this any good", "what do you think of ADR 7" — is not that, because a
-verdict here moves the status and edits other files. Answer it without running this skill,
-or offer to refine the ADR with `create-adr`, and ask whether they want it accepted.
+an opinion — "is this any good", "what do you think of ADR 7" — is not that, because
+this skill revises the ADR, moves its status and edits other files. Answer it without
+running this skill, or offer to refine the ADR with `create-adr`, and ask whether they want
+it accepted.
 
 The format is owned by `adr.py`, with a copy in this skill's `scripts/` directory:
 
@@ -52,7 +53,7 @@ the body is long does not fail the gate; the reviewer judges size.
 Start one read-only reviewer in a fresh context with no inherited conversation. Give it
 only the absolute ADR path, the repository root, and this skill's path, with instructions
 to perform steps 3–5 and return the verdict and findings described in step 5. It must not
-delegate again or run steps 1–2 or 6–8.
+delegate again or run any step marked for the calling agent.
 
 Do not pass the writing or refinement conversation, a summary of it, suggested concerns,
 or an expected verdict. Use the harness's controls to disable conversation inheritance;
@@ -118,7 +119,7 @@ instead of choosing Approve.
 ## 6. Record it — calling agent
 
 A failed or incomplete review is not an approval. Relay the verdict and objections as
-given; do not substitute your own judgment or repair the ADR to make it pass.
+given; do not substitute your own judgment. Send back and Needs research first go to step 9.
 
 Before recording an approval, check that the ADR's contents match what you dispatched and
 that it is still `proposed`. If either changed, stop: the verdict does not approve a
@@ -178,19 +179,42 @@ change how the ADR would be read. Then what the reviewer checked it against, so 
 judge whether its grounding was thin. If you recorded approval, say the status moved and
 list the files `backlinks`, the index and the registration touched.
 
-## Follow-up after a rejection — calling agent
+If the ADR was revised along the way, the user is accepting text they have not read: say how
+many rounds it took and, for each, what was objected to and what changed in the ADR.
 
-Revise only if the user asks for fixes, and revise by cutting first: settle each objection
-by removing or narrowing the claim it quotes, or by moving the material to its own ADR or
-to the spec, before adding a sentence. Added text is new material the next reviewer has not
-seen. After editing, make every place that states a changed rule agree.
+## 9. After a send-back — calling agent
 
-Stop for the user's decision before revising if a blocker requires changing the decision,
-narrowing or superseding binding policy, or gathering new research.
+Being asked to approve an ADR includes being asked to fix what the review finds, so revise
+and resubmit without checking in first. If the user asked for a review only, or a single
+round, report the verdict and stop instead.
 
-If they ask to retry, run again from step 1 with a fresh reviewer, keeping the earlier
-findings in the calling context. After each blocked round, report which objections were
-resolved, which recur and which are new. **When most blocking objections are new rather
-than recurring, the ADR is too large to converge** — each review is sampling a different
-part of it. Say so plainly and recommend splitting it or cutting it to the decision before
-another round, rather than another round of fixes.
+**Fix and resubmit** when an objection can be settled within what the user has already
+decided. Cut first: remove or narrow the claim it quotes, or take design detail out for the
+spec, before adding a sentence. Added text is new material the next reviewer has not seen.
+Often no spec exists yet, so list the detail you took out in your report; otherwise it may
+survive nowhere. After editing, make every place that states a changed rule agree. Then run
+again from step 2 with a fresh reviewer, dispatched exactly as the first was: it is not told
+that there were earlier rounds or what they found. Keep those findings yourself. Between
+rounds, tell the user in a line or two what was objected to and what you changed.
+
+**Ask the user, then resume** when settling an objection would:
+
+- change the decision, or split a second one out into its own ADR;
+- reverse one of the user's answers, or show that an answer rested on something untrue;
+- need new research, which is what the Needs research first verdict means;
+- narrow, amend or supersede an accepted ADR in a way the draft does not already imply.
+
+Ask too when two rounds pull in opposite directions on the same point, since rewording it again
+only brings the other objection back: show both, and recommend a wording that would satisfy both
+reviewers if there is one. And ask when you think the reviewer is wrong; do not resubmit
+unchanged in the hope of a different verdict. Fix the other objections first, then ask with a
+recommendation. The answer continues the loop; the user does not have to ask for approval again.
+
+**Stop and recommend splitting the ADR or cutting it to the decision** when an objection
+survives a second fix, or when the ADR has been sent back five times. One repeat usually means
+the first fix was incomplete, so look for everything the objection covers and fix that. Say why
+you stopped and what is still open. If the user chooses to carry on, the count starts again.
+New objections in a later round are not by themselves a reason to stop: a settled objection
+does not come back, so later findings are usually new.
+
+The ADR stays `proposed` until a reviewer approves the exact contents on disk.
